@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Droguería Fénix S.M. — Bienestar y Confianza</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome para iconos profesionales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-glow { animation: pulseGlow 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-teal-400 selection:text-white">
+
+    <!-- ================= 1. BARRA DE NAVEGACIÓN SUPERIOR ================= -->
+    <header class="sticky top-0 z-45 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo oficial -->
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-teal-50 p-1">
+                    <span class="text-xl font-black text-teal-600 tracking-tighter">FÉNIX <span class="text-blue-900 text-[9px] block">S.M. DROGUERÍA</span></span>
+                </div>
+                <span class="font-bold text-base text-blue-900 tracking-tight hidden sm:block">Droguería Fénix S.M.</span>
+            </a>
+
+            <!-- Navegación de Escritorio -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600">
+                <a href="#inicio" class="hover:text-teal-600 transition-colors">Inicio</a>
+                <a href="#categorias" class="hover:text-teal-600 transition-colors">Categorías</a>
+                <a href="#catalogo" class="hover:text-teal-600 transition-colors">Catálogo</a>
+                <a href="#recomendaciones" class="hover:text-teal-600 transition-colors">Recomendaciones</a>
+                <a href="#contacto" class="hover:text-teal-600 transition-colors">Contacto</a>
+            </nav>
+
+            <!-- Botones de Acción Derecha -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-full bg-slate-100 hover:bg-teal-50 text-blue-900 hover:text-teal-600 transition-all">
+                    <i class="fa-solid fa-cart-shopping text-lg"></i>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-teal-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+
+                <button onclick="openAuthModal()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-blue-900 font-semibold text-sm transition-all">
+                    <i class="fa-solid fa-user"></i> Mi Cuenta
+                </button>
+
+                <a href="https://wa.me/573013785056" target="_blank" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span class="hidden lg:inline">Escríbenos</span>
+                </a>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 text-slate-700 hover:text-teal-600">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-3 shadow-xl">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Inicio</a>
+            <a href="#categorias" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Categorías</a>
+            <a href="#catalogo" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Catálogo</a>
+            <a href="#recomendaciones" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Recomendaciones</a>
+            <a href="#contacto" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Contacto</a>
+            <button onclick="openAuthModal(); toggleMobileMenu();" class="w-full text-left py-2 font-medium text-blue-900 flex items-center gap-2">
+                <i class="fa-solid fa-user"></i> Mi Cuenta / Administrador
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= PANEL INICIAL ANIMADO ================= -->
+    <section id="inicio" class="relative bg-gradient-to-br from-[#cbe5fd] via-[#94ccfd] to-[#2581dc] text-slate-900 overflow-hidden py-16 lg:py-24">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-white/20 rounded-full blur-3xl animate-glow pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-glow pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-blue-900 text-xs font-black tracking-widest uppercase shadow-sm transform hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-shield-heart text-teal-500 text-sm"></i> Tu salud y la de tu familia en confianza
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-blue-950 tracking-tight leading-none drop-shadow-sm">
+                        BIENESTAR Y CONFIANZA EN <span class="text-white drop-shadow">DROGUERÍA FÉNIX S.M.</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-blue-950/85 font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Encuentra medicamentos, vitaminas, cuidado personal y un servicio confiable pensado para ti y tu familia.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalogo" class="bg-slate-950 hover:bg-slate-900 text-white font-extrabold px-8 py-4 rounded-2xl shadow-xl shadow-slate-950/20 transition-all transform hover:-translate-y-1 hover:scale-105 flex items-center gap-3 text-base">
+                            <i class="fa-solid fa-pills text-teal-400 text-lg animate-pulse"></i> VER PRODUCTOS
+                        </a>
+                        <a href="https://wa.me/573013785056" target="_blank" class="bg-white hover:bg-slate-100 text-slate-950 font-extrabold px-8 py-4 rounded-2xl shadow-lg transition-all transform hover:-translate-y-1 hover:scale-105 flex items-center gap-3 text-base border border-slate-200">
+                            <i class="fa-brands fa-whatsapp text-emerald-500 text-2xl"></i> ESCRÍBENOS
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <div class="bg-white/30 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/60 shadow-2xl relative overflow-hidden group">
+                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-teal-400/30 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+                            <div class="flex flex-col items-center text-center space-y-5 relative z-10">
+                                <div class="relative">
+                                    <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-teal-500 to-sky-400 flex items-center justify-center text-white text-5xl shadow-lg shadow-teal-500/30 transform group-hover:rotate-6 transition-transform">
+                                        <i class="fa-solid fa-user-doctor"></i>
+                                    </div>
+                                    <span class="absolute -bottom-2 -right-2 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                                        <i class="fa-solid fa-circle text-[8px] animate-ping"></i> Abierto
+                                    </span>
+                                </div>
+                                <div>
+                                    <h3 class="font-extrabold text-2xl text-blue-950 tracking-tight">Atención Farmacéutica</h3>
+                                    <p class="text-sm text-blue-950/80 font-medium mt-1">Orientación profesional, salud y calidez para tu hogar todos los días.</p>
+                                </div>
+                                <div class="w-full bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-white/80 shadow-sm flex items-center justify-between text-xs font-bold text-blue-950">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-truck-fast text-teal-600 text-base"></i> Domicilios Ágiles</span>
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-teal-600 text-base"></i> 100% Confiable</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRESENTACIÓN ================= -->
+    <section class="py-16 bg-white border-b border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-950 tracking-tight">
+                Cuidamos tu bienestar con confianza en Droguería Fénix S.M.
+            </h2>
+            <p class="text-slate-600 text-lg leading-relaxed font-normal">
+                Creemos que tu salud merece un trato cercano. Te asesoramos sobre tus medicamentos, te orientamos sobre su uso seguro y te ayudamos a encontrar lo que necesitas. Si un producto no está disponible, puedes solicitarlo por encargo.
+            </p>
+            <div class="inline-block bg-teal-50 border border-teal-100 text-teal-800 font-bold px-6 py-3 rounded-2xl text-sm">
+                ✨ Calidad, seguridad y confianza en cada compra.
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <h2 class="text-3xl font-black text-blue-950">Nuestros Servicios</h2>
+                <p class="text-slate-600">Soluciones integrales para facilitarte la vida y cuidar de los tuyos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-pills"></i></div>
+                    <h3 class="font-bold text-lg text-blue-950 mb-2">Asesoría y orientación</h3>
+                    <p class="text-slate-600 text-sm">Guía profesional y detallada sobre el uso adecuado y seguro de tus medicamentos.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-box-archive"></i></div>
+                    <h3 class="font-bold text-lg text-blue-950 mb-2">Productos por encargo</h3>
+                    <p class="text-slate-600 text-sm">Traemos ese medicamento o producto específico que te cuesta encontrar en el mercado.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-carrot"></i></div>
+                    <h3 class="font-bold text-lg text-blue-950 mb-2">Vitaminas nacionales e importadas</h3>
+                    <p class="text-slate-600 text-sm">Amplio stock en suplementos de alta calidad para fortalecer tu salud y defensas.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3 class="font-bold text-lg text-blue-950 mb-2">Recargas para celulares</h3>
+                    <p class="text-slate-600 text-sm">Mantén tu línea siempre conectada con recargas rápidas a cualquier operador.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h3 class="font-bold text-lg text-blue-950 mb-2">Pago de servicios y SOAT</h3>
+                    <p class="text-slate-600 text-sm">Cancela tus recibos públicos y adquiere tu SOAT de forma rápida y segura.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h3 class="font-bold text-lg text-blue-950 mb-2">Apuestas y Envíos</h3>
+                    <p class="text-slate-600 text-sm">Servicios autorizados de apuestas y giros hacia Venezuela con atención personalizada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NUEVA SECCIÓN DE CATEGORÍAS (ANIMADA Y ESTILO MODERNO) ================= -->
+    <section id="categorias" class="py-20 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-teal-600 text-xs font-black tracking-widest uppercase bg-teal-50 px-3.5 py-1.5 rounded-full">Sección Interactiva</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-blue-950 tracking-tight mt-3">Nuestros productos</h2>
+                    <div class="w-20 h-1.5 bg-teal-500 rounded-full mt-2"></div>
+                </div>
+                <p class="text-slate-500 text-sm mt-4 md:mt-0">Explora nuestro inventario haciendo clic en cada categoría.</p>
+            </div>
+
+            <!-- Grilla Estilo Tarjetas Fotográficas Dinámicas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Tarjeta 1: Medicamentos -->
+                <div onclick="filterByCategory('medicamentos'); scrollToCatalog();" class="group cursor-pointer">
+                    <div class="relative h-72 sm:h-80 rounded-[2.5rem] overflow-hidden shadow-lg bg-slate-900 border-2 border-transparent group-hover:border-teal-400 transition-all duration-500 transform group-hover:-translate-y-2">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800" alt="Medicamentos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/20 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-teal-400 text-xs font-extrabold uppercase tracking-wider">Farmacia</span>
+                                <h3 class="text-2xl font-black text-white tracking-tight">Medicamentos</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-teal-500 transition-colors">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Vitaminas -->
+                <div onclick="filterByCategory('vitaminas'); scrollToCatalog();" class="group cursor-pointer">
+                    <div class="relative h-72 sm:h-80 rounded-[2.5rem] overflow-hidden shadow-lg bg-slate-900 border-2 border-transparent group-hover:border-teal-400 transition-all duration-500 transform group-hover:-translate-y-2">
+                        <img src="https://images.unsplash.com/photo-1550572017-edd951b55104?w=800" alt="Vitaminas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/20 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-teal-400 text-xs font-extrabold uppercase tracking-wider">Suplementos</span>
+                                <h3 class="text-2xl font-black text-white tracking-tight">Vitaminas</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-teal-500 transition-colors">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Cuidado Capilar -->
+                <div onclick="filterByCategory('capilar'); scrollToCatalog();" class="group cursor-pointer">
+                    <div class="relative h-72 sm:h-80 rounded-[2.5rem] overflow-hidden shadow-lg bg-slate-900 border-2 border-transparent group-hover:border-teal-400 transition-all duration-500 transform group-hover:-translate-y-2">
+                        <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800" alt="Cuidado capilar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/20 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-teal-400 text-xs font-extrabold uppercase tracking-wider">Bienestar</span>
+                                <h3 class="text-2xl font-black text-white tracking-tight">Cuidado capilar</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-teal-500 transition-colors">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Cuidado Personal -->
+                <div onclick="filterByCategory('cuidado'); scrollToCatalog();" class="group cursor-pointer">
+                    <div class="relative h-72 sm:h-80 rounded-[2.5rem] overflow-hidden shadow-lg bg-slate-900 border-2 border-transparent group-hover:border-teal-400 transition-all duration-500 transform group-hover:-translate-y-2">
+                        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800" alt="Cuidado personal" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/20 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-teal-400 text-xs font-extrabold uppercase tracking-wider">Higiene & Piel</span>
+                                <h3 class="text-2xl font-black text-white tracking-tight">Cuidado personal</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-teal-500 transition-colors">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CATÁLOGO DE PRODUCTOS ================= -->
+    <section id="catalogo" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                <div>
+                    <h2 class="text-3xl font-black text-blue-950">Catálogo de Productos</h2>
+                    <p class="text-slate-600 text-sm">Encuentra disponibilidad y precios actualizados.</p>
+                </div>
+                <div class="relative w-full md:w-80">
+                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="search-input" onkeyup="searchProducts()" placeholder="Buscar medicamento, marca..." class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm focus:outline-none focus:border-teal-500 shadow-sm">
+                </div>
+            </div>
+
+            <!-- Grilla dinámica -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Inyectado por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TIPS FARMACÉUTICOS ================= -->
+    <section id="recomendaciones" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <h2 class="text-3xl font-black text-blue-950">¡Cuida tu salud! Pequeños consejos, grandes beneficios.</h2>
+                <p class="text-slate-600 text-sm">Información educativa clara sobre medicamentos, prevención y hábitos saludables.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <h3 class="font-bold text-lg text-blue-950 mb-2">Uso responsable de medicamentos</h3>
+                        <p class="text-slate-600 text-sm">Toma tus fármacos siguiendo indicaciones profesionales. Utiliza alarmas, revisa fechas de vencimiento y evita suspender tratamientos por cuenta propia.</p>
+                    </div>
+                    <span class="text-xs font-bold text-teal-600 mt-4">Fuente: OMS / MedlinePlus</span>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-jar"></i></div>
+                        <h3 class="font-bold text-lg text-blue-950 mb-2">Vitaminas y bienestar</h3>
+                        <p class="text-slate-600 text-sm">La vitamina D contribuye a la salud de los huesos y la B12 al sistema nervioso. Consulta antes de consumir suplementos en dosis elevadas.</p>
+                    </div>
+                    <span class="text-xs font-bold text-teal-600 mt-4">Fuente: CDC</span>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-shield-virus"></i></div>
+                        <h3 class="font-bold text-lg text-blue-950 mb-2">Hábitos saludables</h3>
+                        <p class="text-slate-600 text-sm">Mantén una hidratación adecuada, duerme lo suficiente, realiza actividad física constante y evita la automedicación en casa.</p>
+                    </div>
+                    <span class="text-xs font-bold text-teal-600 mt-4">Droguería Fénix S.M.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section id="contacto" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-black">Estamos aquí para atenderte</h2>
+                    <p class="text-slate-400">Comunícate con nosotros de forma directa por WhatsApp o visítanos.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-phone text-teal-400 text-lg"></i><span>+57 301 378 5056</span></div>
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-teal-400 text-lg"></i><span>Atención farmacéutica local y domiciliaria</span></div>
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-clock text-teal-400 text-lg"></i><span>Lunes a Sábado: 8:00 a.m. - 9:00 p.m.</span></div>
+                    </div>
+                    <a href="https://wa.me/573013785056" target="_blank" class="inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Escríbenos al WhatsApp
+                    </a>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 space-y-4">
+                    <h3 class="text-xl font-bold">Envíanos un mensaje rápido</h3>
+                    <input type="text" placeholder="Tu Nombre" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 text-white">
+                    <input type="text" placeholder="Tu Teléfono / WhatsApp" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 text-white">
+                    <textarea rows="3" placeholder="¿Qué producto o consulta tienes?" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 text-white"></textarea>
+                    <button onclick="alert('Consulta enviada con éxito. Nos comunicaremos pronto.')" class="w-full bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 rounded-xl transition-all">Enviar Consulta</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PIE DE PÁGINA ================= -->
+    <footer class="bg-blue-950 text-slate-400 py-12 border-t border-blue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <span class="text-2xl font-black text-white tracking-tighter">DROGUERÍA FÉNIX S.M.</span>
+            <p class="text-sm max-w-md mx-auto">Bienestar y confianza para ti y tu familia.</p>
+            <p class="text-xs text-slate-500 pt-6">© 2026 Droguería Fénix S.M. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL CARRITO -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                    <h3 class="font-bold text-lg text-blue-950 flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping text-teal-500"></i> Tu Carrito de Compras
+                    </h3>
+                    <button onclick="toggleCart()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div id="cart-items-container" class="py-4 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <p class="text-slate-500 text-sm text-center py-8">Tu carrito está vacío.</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-4 space-y-4">
+                <div class="flex justify-between font-bold text-blue-950 text-lg">
+                    <span>Total:</span>
+                    <span id="cart-total">$0 COP</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-3 transition-all">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> ENVIAR PEDIDO POR WHATSAPP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 relative">
+            <button onclick="openAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="text-center mb-6">
+                <h3 class="font-black text-2xl text-blue-950">Acceso a Fénix S.M.</h3>
+                <p class="text-slate-500 text-sm">Inicia sesión como cliente o administrador</p>
+            </div>
+            <div class="space-y-4">
+                <button onclick="alert('Autenticación con Google simulada exitosamente.')" class="w-full flex items-center justify-center gap-3 py-3 border border-slate-200 rounded-2xl font-semibold text-slate-700 hover:bg-slate-50 transition-all">
+                    <i class="fa-brands fa-google text-red-500"></i> Continuar con Google
+                </button>
+                <div class="relative flex py-2 items-center">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="flex-shrink mx-4 text-xs text-slate-400 uppercase">o con correo</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+                <input type="email" id="login-email" placeholder="Correo electrónico" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500">
+                <input type="password" id="login-password" placeholder="Contraseña" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500">
+                <button onclick="handleLogin()" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-3.5 rounded-2xl transition-all">Iniciar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT GENERAL -->
+    <script>
+        let products = [
+            { id: 1, name: "Acetaminofén 500mg", brand: "Genfar", category: "medicamentos", price: 6500, status: "DISPONIBLE", stock: 15, desc: "Analgésico y antipirético de uso común.", img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300" },
+            { id: 2, name: "Ibuprofeno 400mg", brand: "Dolex", category: "medicamentos", price: 12000, status: "DISPONIBLE", stock: 8, desc: "Alivio temporal de dolores e inflamación.", img: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300" },
+            { id: 3, name: "Vitamina C 1000mg Efervescente", brand: "Redoxon", category: "vitaminas", price: 28000, status: "NUEVO", stock: 12, desc: "Refuerza el sistema inmunológico.", img: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=300" },
+            { id: 4, name: "Multivitamínico Complejo B", brand: "Centrum", category: "vitaminas", price: 45000, status: "DISPONIBLE", stock: 3, desc: "Suplemento nutricional completo.", img: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=300" },
+            { id: 5, name: "Shampoo Anticaspa Control", brand: "Head & Shoulders", category: "capilar", price: 22000, status: "DISPONIBLE", stock: 10, desc: "Cuidado capilar avanzado para el cuero cabelludo.", img: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=300" },
+            { id: 6, name: "Pañales Etapa 3 Paquete x 40", brand: "Huggies", category: "bebes", price: 38000, status: "DISPONIBLE", stock: 6, desc: "Máxima absorción y suavidad para tu bebé.", img: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300" },
+            { id: 7, name: "Bloqueador Solar SPF 50+", brand: "Isdin", category: "cuidado", price: 79000, status: "PROMOCIÓN", stock: 4, desc: "Protección dermatológica avanzada.", img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=300" },
+            { id: 8, name: "Jarabe para la Tos Infantil", brand: "Natusor", category: "medicamentos", price: 18500, status: "AGOTADO", stock: 0, desc: "Alivio natural de la tos.", img: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=300" }
+        ];
+
+        let cart = [];
+
+        function renderProducts(items) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            if(items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">No se encontraron productos disponibles en esta categoría.</div>`;
+                return;
+            }
+
+            items.forEach(p => {
+                let isAgotado = p.stock === 0 || p.status === 'AGOTADO';
+                let badgeColor = 'bg-teal-500';
+                if(p.status === 'NUEVO') badgeColor = 'bg-blue-600';
+                if(p.status === 'PROMOCIÓN') badgeColor = 'bg-emerald-600';
+                if(isAgotado) badgeColor = 'bg-rose-500';
+                let displayStatus = isAgotado ? 'AGOTADO' : p.status;
+
+                grid.innerHTML += `
+                    <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
+                        <div>
+                            <div class="relative h-48 bg-slate-100 overflow-hidden">
+                                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 ${badgeColor} text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">${displayStatus}</span>
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="text-xs font-bold text-teal-600 uppercase tracking-wide">${p.brand}</span>
+                                <h3 class="font-bold text-blue-950 text-base leading-snug">${p.name}</h3>
+                                <p class="text-slate-500 text-xs line-clamp-2">${p.desc}</p>
+                            </div>
+                        </div>
+                        <div class="p-5 pt-0 flex items-center justify-between mt-4">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Precio</span>
+                                <span class="font-black text-blue-950 text-lg">$${Number(p.price).toLocaleString()} <span class="text-xs font-normal">COP</span></span>
+                            </div>
+                            <button onclick="addToCart(${p.id})" ${isAgotado ? 'disabled class="bg-slate-200 text-slate-400 cursor-not-allowed px-4 py-2.5 rounded-xl text-xs font-bold"' : 'class="bg-blue-950 hover:bg-teal-600 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-sm"'}>
+                                ${isAgotado ? 'Agotado' : 'Agregar'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterByCategory(cat) {
+            renderProducts(products.filter(p => p.category === cat));
+        }
+
+        function scrollToCatalog() {
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            renderProducts(products.filter(p => p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query)));
+        }
+
+        function toggleCart() { document.getElementById('cart-modal').classList.toggle('hidden'); }
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        function openAuthModal() { document.getElementById('auth-modal').classList.toggle('hidden'); }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if(product.stock <= 0) return alert('Producto agotado.');
+            const existing = cart.find(item => item.id === id);
+            if(existing) {
+                if(existing.qty < product.stock) existing.qty++;
+                else alert('Has alcanzado el límite de stock disponible.');
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const counter = document.getElementById('cart-counter');
+            const totalEl = document.getElementById('cart-total');
+            counter.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+
+            if(cart.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-sm text-center py-8">Tu carrito está vacío.</p>`;
+                totalEl.innerText = '$0 COP';
+                return;
+            }
+
+            container.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                let sub = item.price * item.qty;
+                total += sub;
+                container.innerHTML += `
+                    <div class="flex items-center justify-between bg-slate-50 p-3 rounded-2xl">
+                        <div>
+                            <h4 class="font-bold text-xs text-blue-950">${item.name}</h4>
+                            <span class="text-xs text-slate-500">$${item.price.toLocaleString()} x ${item.qty}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-blue-950">$${sub.toLocaleString()}</span>
+                            <button onclick="removeFromCart(${item.id})" class="text-rose-500 text-xs px-2"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            totalEl.innerText = `$${total.toLocaleString()} COP`;
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function checkoutWhatsApp() {
+            if(cart.length === 0) return alert('Agrega productos antes de enviar el pedido.');
+            let msg = "Hola, *Droguería Fénix S.M.* 👋%0AQuiero realizar el siguiente pedido:%0A%0A";
+            let total = 0;
+            cart.forEach(item => {
+                let sub = item.price * item.qty;
+                total += sub;
+                msg += `- ${item.name} (${item.brand}) x ${item.qty} = $${sub.toLocaleString()} COP%0A`;
+            });
+            msg += `%0A*Total a pagar: $${total.toLocaleString()} COP*%0AQuedo atento a la confirmación. ¡Gracias!`;
+            window.open(`https://wa.me/573013785056?text=${msg}`, '_blank');
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            if(email === 'admin@fenix.com') {
+                alert('Modo Administrador simulado.');
+            } else {
+                alert('Sesión iniciada correctamente.');
+            }
+            openAuthModal();
+        }
+
+        renderProducts(products);
+    </script>
+</body>
+</html>
