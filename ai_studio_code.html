@@ -1,588 +1,455 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Droguería Fénix S.M. — Bienestar y Confianza</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- FontAwesome para iconos profesionales -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 0.8; }
-        }
-        .animate-float { animation: float 4s ease-in-out infinite; }
-        .animate-glow { animation: pulseGlow 3s ease-in-out infinite; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b73">
+<title>Droguería Fénix S.M. | Bienestar y confianza</title>
+<style>
+:root{--navy:#073b73;--blue:#087dbb;--cyan:#20b8c8;--pale:#eaf6ff;--ink:#15324b;--muted:#64748b;--white:#fff;--line:#dceaf4;--shadow:0 14px 40px rgba(7,59,115,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f6fbff}button,input,select,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{text-decoration:none;color:inherit}
+header{height:76px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(7,59,115,.06)}
+.nav{max-width:1200px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand img{display:block;width:150px;height:auto;max-height:65px;object-fit:contain}
+nav{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:800;color:var(--navy)}nav a{transition:.2s}nav a:hover{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:10px}.btn{border:0;cursor:pointer;border-radius:13px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(7,59,115,.15)}.btn-primary{background:var(--navy);color:white}.btn-light{background:white;color:var(--navy);border:1px solid var(--line)}.btn-whatsapp{background:#18a968;color:#fff}.btn-cyan{background:var(--cyan);color:#00334f}
+.menu-btn{display:none;background:var(--pale);border:0;border-radius:10px;padding:10px;color:var(--navy);font-size:20px}
+.mobile-nav{display:none;background:#fff;padding:12px 22px 20px;border-top:1px solid var(--line)}.mobile-nav a{display:block;padding:11px 0;font-weight:750;color:var(--navy)}
+.hero{position:relative;background:radial-gradient(circle at 12% 20%,#fff 0 7%,transparent 7.2%),radial-gradient(circle at 90% 72%,#c4e8ff 0 12%,transparent 12.2%),linear-gradient(135deg,#dff3ff 0%,#9bcdf5 48%,#e9f8ff 100%);padding:30px 22px 34px;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:360px;height:360px;border:34px solid rgba(255,255,255,.32);left:-190px;top:12px}.hero:after{width:280px;height:280px;border:25px solid rgba(4,112,180,.10);right:-135px;bottom:-90px}.hero-image{position:relative;z-index:1;max-width:1500px;margin:0 auto;border:5px solid rgba(255,255,255,.9);border-radius:26px;overflow:hidden;background:#eaf6ff;box-shadow:0 22px 55px rgba(5,62,113,.22)}.hero-image img{width:100%;height:auto;max-height:none;display:block;object-fit:contain}.hero-actions{position:relative;z-index:2;max-width:1160px;margin:20px auto 0;padding:0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.hero-actions .btn{min-width:190px;padding:14px 24px;border-radius:15px;font-size:15px}.hero-decor{position:absolute;z-index:2;display:grid;place-items:center;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.78);box-shadow:0 12px 28px rgba(7,59,115,.13);backdrop-filter:blur(8px);border-radius:22px;font-size:30px;width:66px;height:66px;animation:floaty 5s ease-in-out infinite}.hero-decor.d1{left:2.5%;top:17%;transform:rotate(-12deg)}.hero-decor.d2{right:3%;top:19%;animation-delay:-1.4s}.hero-decor.d3{left:4%;bottom:22%;animation-delay:-2.3s}.hero-decor.d4{right:4%;bottom:21%;animation-delay:-.7s}@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.section{padding:76px 22px;position:relative}.services,.catalog,.tips{background-image:radial-gradient(circle at 3% 18%,rgba(32,184,200,.08) 0 5px,transparent 6px),radial-gradient(circle at 97% 82%,rgba(8,125,187,.07) 0 7px,transparent 8px)}.wrap{max-width:1160px;margin:auto}.section-head{text-align:center;max-width:720px;margin:0 auto 36px}.eyebrow{display:inline-block;color:#087fae;background:#e4f7fb;border-radius:30px;padding:7px 13px;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;font-weight:900}.section h2{font-size:clamp(27px,4vw,38px);line-height:1.15;color:var(--navy);margin:13px 0}.section-head p,.lead{color:var(--muted);line-height:1.7}
+.intro{background:white}.intro-card{max-width:900px;margin:auto;text-align:center}.intro-card p{font-size:17px;line-height:1.8;color:#536b7d}.intro-note{display:inline-block;margin-top:8px;padding:12px 20px;background:var(--pale);border:1px solid #cce8fb;border-radius:14px;color:var(--navy);font-weight:800}
+.services{background:#f3f9fd}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.service,.product,.tip,.promo{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 5px 20px rgba(7,59,115,.04);transition:.25s}.service:hover,.product:hover,.promo:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.service-icon{width:48px;height:48px;border-radius:15px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:22px;margin-bottom:15px}.service h3,.tip h3{color:var(--navy);margin:0 0 8px}.service p,.tip p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.categories{background:white}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.category{position:relative;overflow:hidden;border:0;cursor:pointer;min-height:190px;border-radius:22px;color:white;text-align:left;padding:22px;background:linear-gradient(135deg,#0a467f,#1bb4c4);font-weight:900;font-size:20px;box-shadow:var(--shadow);transition:.25s}.category:nth-child(2){background:linear-gradient(135deg,#126ba9,#70bdf0)}.category:nth-child(3){background:linear-gradient(135deg,#07527e,#21a9a8)}.category:nth-child(4){background:linear-gradient(135deg,#154c88,#6ba9db)}.category:hover{transform:translateY(-5px) scale(1.01)}.category span{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.8;margin-bottom:9px}
+.catalog{background:#f3f9fd}.catalog-tools{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:24px;flex-wrap:wrap}.search{flex:1;min-width:230px;max-width:420px;padding:13px 16px;border:1px solid var(--line);border-radius:13px;background:white;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(32,184,200,.13)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:var(--navy);padding:9px 13px;border-radius:30px;font-weight:750;font-size:12px;cursor:pointer}.filter.active{background:var(--navy);color:white;border-color:var(--navy)}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{padding:0;overflow:hidden;display:flex;flex-direction:column}.product-img{height:170px;background:linear-gradient(135deg,#e6f4ff,#f7fcff);display:grid;place-items:center;color:#3b8cb9;font-size:44px}.product-img img{width:100%;height:100%;object-fit:cover}.product-body{padding:17px;display:flex;flex-direction:column;flex:1}.tag{font-size:10px;color:#0782a7;font-weight:900;letter-spacing:1px;text-transform:uppercase}.product h3{font-size:15px;color:var(--navy);margin:7px 0}.product p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 12px}.price-row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-size:18px;font-weight:950;color:var(--navy)}.stock{font-size:11px;color:#13835b;font-weight:800}.stock.out{color:#d44}.small-btn{padding:9px 12px;border-radius:10px;font-size:12px}
+.promotions{background:linear-gradient(135deg,#e6f5ff,#f7fcff)}.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.promo{border:1px solid #cfe7f7;position:relative;overflow:hidden}.promo-label{display:inline-block;background:#fff0c9;color:#8b5b00;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:900;letter-spacing:1px}.promo h3{color:var(--navy);font-size:21px;margin:14px 0 7px}.promo p{color:var(--muted);line-height:1.6;font-size:14px}.tips{background:white}.tip{background:#f8fcff}.tip small{display:block;margin-top:16px;color:#0b83a4;font-weight:800}
+.contact{background:var(--navy);color:white}.contact h2{color:white}.contact .section-head p{color:#c9dceb}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.contact-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:26px;border-radius:22px}.contact-card p{color:#d2e3f1;line-height:1.7}.contact-form{display:grid;gap:12px}.contact-form input,.contact-form textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #315b80;background:#0a3158;color:white;outline:none}.contact-form input::placeholder,.contact-form textarea::placeholder{color:#a9c3d8}
+footer{background:#052b52;color:#b9d0e3;padding:30px 22px;text-align:center}footer img{width:135px;background:white;border-radius:12px;padding:5px}footer p{font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(2,22,42,.62);z-index:40;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-box{background:white;border-radius:22px;padding:26px;width:min(100%,480px);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #001a3380}.modal-box h2{color:var(--navy);margin:0 0 8px}.modal-box p{color:var(--muted);font-size:13px;line-height:1.6}.form-stack{display:grid;gap:12px;margin-top:18px}.form-stack input,.form-stack select,.form-stack textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;outline:none}.form-row{display:flex;gap:10px}.form-row>*{flex:1;min-width:0}.close{float:right;border:0;background:#eef6fb;border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--navy);font-size:18px}.hint{background:#fff8df;border:1px solid #f2df9e;padding:11px;border-radius:12px;color:#725500!important}.success{color:#087b55!important;font-weight:800}.error{color:#c0392b!important;font-weight:800}
+.admin-modal .modal-box{width:min(100%,900px)}.upload-area{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;padding:14px;border:1.5px dashed #9bcce9;border-radius:15px;background:#f5fbff}.image-preview{width:140px;height:120px;border-radius:12px;background:#e8f5ff;display:grid;place-items:center;overflow:hidden;color:#4286ae;font-size:12px;text-align:center}.image-preview img{width:100%;height:100%;object-fit:contain}.upload-help{font-size:12px;color:var(--muted);line-height:1.5}.side-medical{position:absolute;top:45%;font-size:24px;opacity:.22;pointer-events:none;filter:saturate(.8)}.side-medical.left{left:10px}.side-medical.right{right:10px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.admin-tabs button{border:1px solid var(--line);padding:9px 14px;border-radius:10px;background:#f7fbff;color:var(--navy);font-weight:800;cursor:pointer}.admin-tabs button.active{background:var(--navy);color:white}.admin-table{width:100%;border-collapse:collapse;font-size:13px}.admin-table th,.admin-table td{padding:11px;border-bottom:1px solid var(--line);text-align:left}.admin-table th{color:var(--navy);background:#f1f8fd}.admin-table-wrap{overflow:auto}.admin-actions{display:flex;gap:6px}.admin-actions button{border:0;border-radius:8px;padding:7px 9px;cursor:pointer;font-weight:800}.edit-btn{background:#e5f4ff;color:#07548a}.delete-btn{background:#ffeded;color:#b42318}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.stat{background:#f2f9fe;padding:15px;border-radius:13px}.stat b{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:20px;right:20px;background:#073b73;color:white;padding:13px 18px;border-radius:12px;z-index:60;box-shadow:var(--shadow);display:none}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+@media(max-width:900px){nav{gap:13px;font-size:12px}.product-grid{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.hero{padding:15px 12px 24px}.hero-image{border-width:4px;border-radius:18px}.hero-decor{width:43px;height:43px;font-size:20px;border-radius:14px}.hero-decor.d1{left:1%;top:8%}.hero-decor.d2{right:1%;top:8%}.hero-decor.d3{left:1%;bottom:17%}.hero-decor.d4{right:1%;bottom:17%}.upload-area{grid-template-columns:1fr}.image-preview{width:100%;height:150px}.side-medical{display:none}header{height:68px}.brand img{width:125px}nav,.desktop-only{display:none}.menu-btn{display:block}.mobile-nav.show{display:block}.nav{padding:0 15px}.hero{padding-bottom:18px}.hero-actions{justify-content:center}.hero-actions .btn{flex:1;min-width:145px}.section{padding:55px 16px}.grid,.promo-grid,.contact-grid{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,1fr);gap:12px}.category{min-height:145px;padding:16px;font-size:16px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-img{height:135px}.product-body{padding:13px}.price{font-size:15px}.small-btn{padding:8px;font-size:11px}.admin-stats{grid-template-columns:1fr}.form-row{flex-direction:column}}
+</style>
 </head>
-<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-teal-400 selection:text-white">
+<body>
+<header>
+ <div class="nav">
+  <a class="brand" href="#inicio" aria-label="Droguería Fénix S.M."><img src="data:image/webp;base64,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" alt="Logo original de Droguería Fénix S.M."></a>
+  <nav><a href="#inicio">INICIO</a><a href="#categorias">CATEGORÍAS</a><a href="#catalogo">CATÁLOGO</a><a href="#promociones">PROMOCIONES</a><a href="#recomendaciones">RECOMENDACIONES</a><a href="#contacto">CONTACTO</a></nav>
+  <div class="nav-actions"><button class="btn btn-light desktop-only" onclick="openLogin()">👤 Mi cuenta</button><a class="btn btn-whatsapp" href="https://wa.me/573013785056" target="_blank" rel="noopener">WhatsApp</a><button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menú">☰</button></div>
+ </div>
+ <div id="mobileNav" class="mobile-nav"><a href="#inicio" onclick="toggleMenu()">Inicio</a><a href="#categorias" onclick="toggleMenu()">Categorías</a><a href="#catalogo" onclick="toggleMenu()">Catálogo</a><a href="#promociones" onclick="toggleMenu()">Promociones</a><a href="#recomendaciones" onclick="toggleMenu()">Recomendaciones</a><a href="#contacto" onclick="toggleMenu()">Contacto</a><a href="#" onclick="openLogin();toggleMenu();return false">Acceso administradora</a></div>
+</header>
 
-    <!-- ================= 1. BARRA DE NAVEGACIÓN SUPERIOR ================= -->
-    <header class="sticky top-0 z-45 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Logo oficial -->
-            <a href="#inicio" class="flex items-center gap-3 group">
-                <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-teal-50 p-1">
-                    <span class="text-xl font-black text-teal-600 tracking-tighter">FÉNIX <span class="text-blue-900 text-[9px] block">S.M. DROGUERÍA</span></span>
-                </div>
-                <span class="font-bold text-base text-blue-900 tracking-tight hidden sm:block">Droguería Fénix S.M.</span>
-            </a>
+<main>
+<section id="inicio" class="hero">
+ <span class="hero-decor d2" aria-hidden="true">💊</span><span class="hero-decor d3" aria-hidden="true">🩹</span><span class="hero-decor d4" aria-hidden="true">💉</span>
+ <div class="hero-image"><img src="data:image/webp;base64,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//n/tPuv/k/8D/2/9j/qv//9BX9xfm//T/xP+4/93+9/////+w3//+5808r30Xb4z+p2mZt7GOW46v54qO7V7E5H7wR2K3xXbI5J6xI61/a75T69K3S8d71ZtVw1qjL0yUeMvQ8SgT2i8YjEa3tW60J/r/lC0q74R3iT3jB3lX598c9P2uV+35K9K7K73sZ73xJp9/2X4R34a8+wRleEre5P47oVv4uW9t7fW/w39O2aF91qT3y1uQzX9n/6X0H73b578c77/o91uQ9q/1m7K8w9v58b8r1tS4f1Y7y61f+q/L5X8h2p2qZlVv5Vj/v3s4uC9qW9u85K144r8Xn99qV4tLd5T1/qV3tTq8P2y8s24nNus9u+L8c9Z+5Y2X2O3b8uX8v9d+sVf8b66z/9355p5n6Vn++tXv91e7P31Wd9Vj066+u+p/y+/1/t9r9u+vW/Vb26e13b8f1Y3z2q6P8v321fL/r9b9r2P7f7Pq9vffVv034nvep03/N9f++62q/w/7d7+z/v+t7n7636tW3pP2X6rfWv1+31/t/u/r/3sP+//7d3t76v2/f+v2vf+/+1r3/uvrWvf3+1e+q/81a9L61e1W9t1V9r31uqt7a9rWtvbf/3rffr1q99dff1vvv1q999e++vXf73vvvv/te+vXrff/vrv1r31v9WvvfXvve6vffXvrX1X/vvvf/ve+uuuvrXvvvv6vffX1r31vfW1r3vte9r2tdde+tbr3vuuuuuvrXuvfXvvffWvvffXvvfXvvffXvvffWvvffXvuvvvfWvvvvvvrv31v9W9vffWuvffXXvvrvrvvvvvvvvrvffW3vvvvrr3vvvffXuvffXvvr3vvvrfWvvfXvvrvvvvvvffW2vvvevvvfW2vvevrrvvvffW2vvvfvrrvvvffW2vvevvvffffW2vvvfXvrvvvrfWvvvfXrrvvr3vvvvvffWvvvfXvvvvvvrv1r331r331r331r199de++uuvffXvrrvvr31vvr3vvvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrvvrv.png">
+  <div class="hero-actions"><a class="btn btn-primary" href="#catalogo">▦ Ver catálogo</a><a class="btn btn-whatsapp" href="https://wa.me/573013785056" target="_blank" rel="noopener">✆ Escríbenos</a></div>
+</section>
 
-            <!-- Navegación de Escritorio -->
-            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600">
-                <a href="#inicio" class="hover:text-teal-600 transition-colors">Inicio</a>
-                <a href="#categorias" class="hover:text-teal-600 transition-colors">Categorías</a>
-                <a href="#catalogo" class="hover:text-teal-600 transition-colors">Catálogo</a>
-                <a href="#recomendaciones" class="hover:text-teal-600 transition-colors">Recomendaciones</a>
-                <a href="#contacto" class="hover:text-teal-600 transition-colors">Contacto</a>
-            </nav>
+<section class="section intro"><div class="intro-card"><span class="eyebrow">Bienvenidos</span><h2>Tu bienestar, nuestra prioridad</h2><p>En Droguería Fénix S.M. encuentras medicamentos, vitaminas y productos para el cuidado personal, acompañados de una atención cercana y confiable para ti y tu familia. Si no encuentras un producto, puedes consultarnos por disponibilidad o solicitarlo por encargo.</p><span class="intro-note">Calidad, atención y confianza en cada visita.</span></div></section>
 
-            <!-- Botones de Acción Derecha -->
-            <div class="flex items-center gap-3">
-                <button onclick="toggleCart()" class="relative p-2.5 rounded-full bg-slate-100 hover:bg-teal-50 text-blue-900 hover:text-teal-600 transition-all">
-                    <i class="fa-solid fa-cart-shopping text-lg"></i>
-                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-teal-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
-                </button>
+<section class="section services"><span class="side-medical left" aria-hidden="true">🧴　💊　🩹</span><span class="side-medical right" aria-hidden="true">💉　🧪　💊</span><div class="wrap"><div class="section-head"><span class="eyebrow">Lo que tenemos para ti</span><h2>Nuestros servicios</h2><p>Soluciones y productos para acompañarte en el cuidado diario.</p></div><div class="grid">
+ <article class="service"><div class="service-icon">✚</div><h3>Asesoría y orientación</h3><p>Orientación sobre el uso adecuado y seguro de los medicamentos. Ante dudas de salud, consulta con un profesional.</p></article>
+ <article class="service"><div class="service-icon">▣</div><h3>Productos por encargo</h3><p>Consulta por ese producto o referencia que no encuentras disponible en el momento.</p></article>
+ <article class="service"><div class="service-icon">❀</div><h3>Vitaminas y suplementos</h3><p>Opciones nacionales e importadas para complementar tus hábitos de bienestar.</p></article>
+ <article class="service"><div class="service-icon">▤</div><h3>Recargas para celulares</h3><p>Recargas para mantener tu línea conectada.</p></article>
+ <article class="service"><div class="service-icon">▧</div><h3>Pago de servicios y SOAT</h3><p>Consulta por nuestros servicios de pago y trámites disponibles.</p></article>
+ <article class="service"><div class="service-icon">⌁</div><h3>Otros servicios</h3><p>Pregunta por los servicios disponibles en nuestro punto de atención.</p></article>
+</div></div></section>
 
-                <button onclick="openAuthModal()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-blue-900 font-semibold text-sm transition-all">
-                    <i class="fa-solid fa-user"></i> Mi Cuenta
-                </button>
+<section id="categorias" class="section categories"><div class="wrap"><div class="section-head"><span class="eyebrow">Explora la tienda</span><h2>Categorías de productos</h2><p>Selecciona una categoría para ver los productos registrados en el catálogo.</p></div><div class="category-grid">
+ <button class="category" onclick="setCategory('medicamentos')"><span>Farmacia</span>Medicamentos ↗</button>
+ <button class="category" onclick="setCategory('vitaminas')"><span>Bienestar</span>Vitaminas ↗</button>
+ <button class="category" onclick="setCategory('capilar')"><span>Cuidado diario</span>Cuidado capilar ↗</button>
+ <button class="category" onclick="setCategory('cuidado')"><span>Piel e higiene</span>Cuidado personal ↗</button>
+</div></div></section>
 
-                <a href="https://wa.me/573013785056" target="_blank" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span class="hidden lg:inline">Escríbenos</span>
-                </a>
+<section id="catalogo" class="section catalog"><span class="side-medical left" aria-hidden="true">🧪　💊</span><span class="side-medical right" aria-hidden="true">🧴　💉</span><div class="wrap"><div class="section-head"><span class="eyebrow">Compra y consulta</span><h2>Catálogo de productos</h2><p>Consulta referencias, precios y disponibilidad. Confirma tu pedido por WhatsApp.</p></div>
+ <div class="catalog-tools"><input id="search" class="search" type="search" placeholder="Buscar producto o marca..." oninput="renderProducts()"><div class="filters" id="filters"><button class="filter active" data-cat="todos" onclick="setCategory('todos')">Todos</button><button class="filter" data-cat="medicamentos" onclick="setCategory('medicamentos')">Medicamentos</button><button class="filter" data-cat="vitaminas" onclick="setCategory('vitaminas')">Vitaminas</button><button class="filter" data-cat="capilar" onclick="setCategory('capilar')">Capilar</button><button class="filter" data-cat="cuidado" onclick="setCategory('cuidado')">Cuidado personal</button></div></div>
+ <div id="productGrid" class="product-grid"></div>
+</div></section>
 
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 text-slate-700 hover:text-teal-600">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
+<section id="promociones" class="section promotions"><div class="wrap"><div class="section-head"><span class="eyebrow">Novedades Fénix</span><h2>Promociones y destacados</h2><p>Un espacio para comunicar ofertas, lanzamientos y productos recomendados.</p></div><div id="promoGrid" class="promo-grid"></div></div></section>
 
-        <!-- Menú Móvil -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-3 shadow-xl">
-            <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Inicio</a>
-            <a href="#categorias" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Categorías</a>
-            <a href="#catalogo" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Catálogo</a>
-            <a href="#recomendaciones" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Recomendaciones</a>
-            <a href="#contacto" onclick="toggleMobileMenu()" class="block py-2 font-medium text-slate-700 hover:text-teal-600">Contacto</a>
-            <button onclick="openAuthModal(); toggleMobileMenu();" class="w-full text-left py-2 font-medium text-blue-900 flex items-center gap-2">
-                <i class="fa-solid fa-user"></i> Mi Cuenta / Administrador
-            </button>
-        </div>
-    </header>
+<section id="recomendaciones" class="section tips"><div class="wrap"><div class="section-head"><span class="eyebrow">Información para cuidarte</span><h2>Consejos de bienestar</h2><p>Información general para promover hábitos responsables.</p></div><div class="grid">
+ <article class="tip"><h3>Uso responsable de medicamentos</h3><p>Sigue las indicaciones del profesional de salud, respeta las dosis y los horarios y evita compartir medicamentos con otras personas.</p><small>Recomendación general</small></article>
+ <article class="tip"><h3>Consulta antes de suplementarte</h3><p>Las vitaminas y los suplementos no sustituyen una alimentación equilibrada. Consulta si son adecuados para ti antes de consumirlos.</p><small>Recomendación general</small></article>
+ <article class="tip"><h3>Conserva bien tus productos</h3><p>Revisa las indicaciones de almacenamiento y las fechas de vencimiento. Mantén los medicamentos fuera del alcance de los niños.</p><small>Droguería Fénix S.M.</small></article>
+</div></div></section>
 
-    <!-- ================= PANEL INICIAL ANIMADO ================= -->
-    <section id="inicio" class="relative bg-gradient-to-br from-[#cbe5fd] via-[#94ccfd] to-[#2581dc] text-slate-900 overflow-hidden py-16 lg:py-24">
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-white/20 rounded-full blur-3xl animate-glow pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-glow pointer-events-none"></div>
+<section id="contacto" class="section contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Estamos para ayudarte</span><h2>Contáctanos</h2><p>Escríbenos para consultar disponibilidad, precios o productos por encargo.</p></div><div class="contact-grid">
+ <div class="contact-card"><h3>Hablemos por WhatsApp</h3><p>Teléfono: +57 301 378 5056<br>Atención: consulta nuestros horarios y disponibilidad directamente con el equipo.</p><a class="btn btn-whatsapp" href="https://wa.me/573013785056" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+ <form class="contact-card contact-form" onsubmit="sendContact(event)"><h3>Envíanos tu consulta</h3><input id="contactName" required placeholder="Tu nombre"><input id="contactPhone" placeholder="Tu teléfono"><textarea id="contactMessage" rows="4" required placeholder="¿Qué producto o consulta tienes?"></textarea><button class="btn btn-cyan" type="submit">Enviar por WhatsApp</button></form>
+</div></div></section>
+</main>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-blue-900 text-xs font-black tracking-widest uppercase shadow-sm transform hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-shield-heart text-teal-500 text-sm"></i> Tu salud y la de tu familia en confianza
-                    </div>
-                    
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-blue-950 tracking-tight leading-none drop-shadow-sm">
-                        BIENESTAR Y CONFIANZA EN <span class="text-white drop-shadow">DROGUERÍA FÉNIX S.M.</span>
-                    </h1>
-                    
-                    <p class="text-lg sm:text-xl text-blue-950/85 font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Encuentra medicamentos, vitaminas, cuidado personal y un servicio confiable pensado para ti y tu familia.
-                    </p>
+<footer><img src="data:image/webp;base64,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" alt="Droguería Fénix S.M."><p>Bienestar y confianza para ti y tu familia.</p><p>© <span id="year"></span> Droguería Fénix S.M. Todos los derechos reservados.</p></footer>
 
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#catalogo" class="bg-slate-950 hover:bg-slate-900 text-white font-extrabold px-8 py-4 rounded-2xl shadow-xl shadow-slate-950/20 transition-all transform hover:-translate-y-1 hover:scale-105 flex items-center gap-3 text-base">
-                            <i class="fa-solid fa-pills text-teal-400 text-lg animate-pulse"></i> VER PRODUCTOS
-                        </a>
-                        <a href="https://wa.me/573013785056" target="_blank" class="bg-white hover:bg-slate-100 text-slate-950 font-extrabold px-8 py-4 rounded-2xl shadow-lg transition-all transform hover:-translate-y-1 hover:scale-105 flex items-center gap-3 text-base border border-slate-200">
-                            <i class="fa-brands fa-whatsapp text-emerald-500 text-2xl"></i> ESCRÍBENOS
-                        </a>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 relative flex justify-center">
-                    <div class="relative w-full max-w-md animate-float">
-                        <div class="bg-white/30 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/60 shadow-2xl relative overflow-hidden group">
-                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-teal-400/30 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
-                            <div class="flex flex-col items-center text-center space-y-5 relative z-10">
-                                <div class="relative">
-                                    <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-teal-500 to-sky-400 flex items-center justify-center text-white text-5xl shadow-lg shadow-teal-500/30 transform group-hover:rotate-6 transition-transform">
-                                        <i class="fa-solid fa-user-doctor"></i>
-                                    </div>
-                                    <span class="absolute -bottom-2 -right-2 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
-                                        <i class="fa-solid fa-circle text-[8px] animate-ping"></i> Abierto
-                                    </span>
-                                </div>
-                                <div>
-                                    <h3 class="font-extrabold text-2xl text-blue-950 tracking-tight">Atención Farmacéutica</h3>
-                                    <p class="text-sm text-blue-950/80 font-medium mt-1">Orientación profesional, salud y calidez para tu hogar todos los días.</p>
-                                </div>
-                                <div class="w-full bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-white/80 shadow-sm flex items-center justify-between text-xs font-bold text-blue-950">
-                                    <span class="flex items-center gap-2"><i class="fa-solid fa-truck-fast text-teal-600 text-base"></i> Domicilios Ágiles</span>
-                                    <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-teal-600 text-base"></i> 100% Confiable</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= PRESENTACIÓN ================= -->
-    <section class="py-16 bg-white border-b border-slate-100">
-        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-950 tracking-tight">
-                Cuidamos tu bienestar con confianza en Droguería Fénix S.M.
-            </h2>
-            <p class="text-slate-600 text-lg leading-relaxed font-normal">
-                Creemos que tu salud merece un trato cercano. Te asesoramos sobre tus medicamentos, te orientamos sobre su uso seguro y te ayudamos a encontrar lo que necesitas. Si un producto no está disponible, puedes solicitarlo por encargo.
-            </p>
-            <div class="inline-block bg-teal-50 border border-teal-100 text-teal-800 font-bold px-6 py-3 rounded-2xl text-sm">
-                ✨ Calidad, seguridad y confianza en cada compra.
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= SERVICIOS ================= -->
-    <section class="py-16 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <h2 class="text-3xl font-black text-blue-950">Nuestros Servicios</h2>
-                <p class="text-slate-600">Soluciones integrales para facilitarte la vida y cuidar de los tuyos.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-pills"></i></div>
-                    <h3 class="font-bold text-lg text-blue-950 mb-2">Asesoría y orientación</h3>
-                    <p class="text-slate-600 text-sm">Guía profesional y detallada sobre el uso adecuado y seguro de tus medicamentos.</p>
-                </div>
-                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-box-archive"></i></div>
-                    <h3 class="font-bold text-lg text-blue-950 mb-2">Productos por encargo</h3>
-                    <p class="text-slate-600 text-sm">Traemos ese medicamento o producto específico que te cuesta encontrar en el mercado.</p>
-                </div>
-                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-carrot"></i></div>
-                    <h3 class="font-bold text-lg text-blue-950 mb-2">Vitaminas nacionales e importadas</h3>
-                    <p class="text-slate-600 text-sm">Amplio stock en suplementos de alta calidad para fortalecer tu salud y defensas.</p>
-                </div>
-                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-mobile-screen"></i></div>
-                    <h3 class="font-bold text-lg text-blue-950 mb-2">Recargas para celulares</h3>
-                    <p class="text-slate-600 text-sm">Mantén tu línea siempre conectada con recargas rápidas a cualquier operador.</p>
-                </div>
-                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-                    <h3 class="font-bold text-lg text-blue-950 mb-2">Pago de servicios y SOAT</h3>
-                    <p class="text-slate-600 text-sm">Cancela tus recibos públicos y adquiere tu SOAT de forma rápida y segura.</p>
-                </div>
-                <div class="bg-white p-6 rounded-3xl shadow-sm hover:shadow-md transition-all border border-slate-100 group">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors"><i class="fa-solid fa-hand-holding-dollar"></i></div>
-                    <h3 class="font-bold text-lg text-blue-950 mb-2">Apuestas y Envíos</h3>
-                    <p class="text-slate-600 text-sm">Servicios autorizados de apuestas y giros hacia Venezuela con atención personalizada.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= NUEVA SECCIÓN DE CATEGORÍAS (ANIMADA Y ESTILO MODERNO) ================= -->
-    <section id="categorias" class="py-20 bg-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-                <div>
-                    <span class="text-teal-600 text-xs font-black tracking-widest uppercase bg-teal-50 px-3.5 py-1.5 rounded-full">Sección Interactiva</span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-blue-950 tracking-tight mt-3">Nuestros productos</h2>
-                    <div class="w-20 h-1.5 bg-teal-500 rounded-full mt-2"></div>
-                </div>
-                <p class="text-slate-500 text-sm mt-4 md:mt-0">Explora nuestro inventario haciendo clic en cada categoría.</p>
-            </div>
-
-            <!-- Grilla Estilo Tarjetas Fotográficas Dinámicas -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                
-                <!-- Tarjeta 1: Medicamentos -->
-                <div onclick="filterByCategory('medicamentos'); scrollToCatalog();" class="group cursor-pointer">
-                    <div class="relative h-72 sm:h-80 rounded-[2.5rem] overflow-hidden shadow-lg bg-slate-900 border-2 border-transparent group-hover:border-teal-400 transition-all duration-500 transform group-hover:-translate-y-2">
-                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800" alt="Medicamentos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100">
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
-                            <div>
-                                <span class="text-teal-400 text-xs font-extrabold uppercase tracking-wider">Farmacia</span>
-                                <h3 class="text-2xl font-black text-white tracking-tight">Medicamentos</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-teal-500 transition-colors">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 2: Vitaminas -->
-                <div onclick="filterByCategory('vitaminas'); scrollToCatalog();" class="group cursor-pointer">
-                    <div class="relative h-72 sm:h-80 rounded-[2.5rem] overflow-hidden shadow-lg bg-slate-900 border-2 border-transparent group-hover:border-teal-400 transition-all duration-500 transform group-hover:-translate-y-2">
-                        <img src="https://images.unsplash.com/photo-1550572017-edd951b55104?w=800" alt="Vitaminas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100">
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
-                            <div>
-                                <span class="text-teal-400 text-xs font-extrabold uppercase tracking-wider">Suplementos</span>
-                                <h3 class="text-2xl font-black text-white tracking-tight">Vitaminas</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-teal-500 transition-colors">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 3: Cuidado Capilar -->
-                <div onclick="filterByCategory('capilar'); scrollToCatalog();" class="group cursor-pointer">
-                    <div class="relative h-72 sm:h-80 rounded-[2.5rem] overflow-hidden shadow-lg bg-slate-900 border-2 border-transparent group-hover:border-teal-400 transition-all duration-500 transform group-hover:-translate-y-2">
-                        <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800" alt="Cuidado capilar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100">
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
-                            <div>
-                                <span class="text-teal-400 text-xs font-extrabold uppercase tracking-wider">Bienestar</span>
-                                <h3 class="text-2xl font-black text-white tracking-tight">Cuidado capilar</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-teal-500 transition-colors">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjeta 4: Cuidado Personal -->
-                <div onclick="filterByCategory('cuidado'); scrollToCatalog();" class="group cursor-pointer">
-                    <div class="relative h-72 sm:h-80 rounded-[2.5rem] overflow-hidden shadow-lg bg-slate-900 border-2 border-transparent group-hover:border-teal-400 transition-all duration-500 transform group-hover:-translate-y-2">
-                        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800" alt="Cuidado personal" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100">
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
-                            <div>
-                                <span class="text-teal-400 text-xs font-extrabold uppercase tracking-wider">Higiene & Piel</span>
-                                <h3 class="text-2xl font-black text-white tracking-tight">Cuidado personal</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-teal-500 transition-colors">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= CATÁLOGO DE PRODUCTOS ================= -->
-    <section id="catalogo" class="py-16 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
-                <div>
-                    <h2 class="text-3xl font-black text-blue-950">Catálogo de Productos</h2>
-                    <p class="text-slate-600 text-sm">Encuentra disponibilidad y precios actualizados.</p>
-                </div>
-                <div class="relative w-full md:w-80">
-                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </span>
-                    <input type="text" id="search-input" onkeyup="searchProducts()" placeholder="Buscar medicamento, marca..." class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm focus:outline-none focus:border-teal-500 shadow-sm">
-                </div>
-            </div>
-
-            <!-- Grilla dinámica -->
-            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Inyectado por JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= TIPS FARMACÉUTICOS ================= -->
-    <section id="recomendaciones" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <h2 class="text-3xl font-black text-blue-950">¡Cuida tu salud! Pequeños consejos, grandes beneficios.</h2>
-                <p class="text-slate-600 text-sm">Información educativa clara sobre medicamentos, prevención y hábitos saludables.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-clock-rotate-left"></i></div>
-                        <h3 class="font-bold text-lg text-blue-950 mb-2">Uso responsable de medicamentos</h3>
-                        <p class="text-slate-600 text-sm">Toma tus fármacos siguiendo indicaciones profesionales. Utiliza alarmas, revisa fechas de vencimiento y evita suspender tratamientos por cuenta propia.</p>
-                    </div>
-                    <span class="text-xs font-bold text-teal-600 mt-4">Fuente: OMS / MedlinePlus</span>
-                </div>
-                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-jar"></i></div>
-                        <h3 class="font-bold text-lg text-blue-950 mb-2">Vitaminas y bienestar</h3>
-                        <p class="text-slate-600 text-sm">La vitamina D contribuye a la salud de los huesos y la B12 al sistema nervioso. Consulta antes de consumir suplementos en dosis elevadas.</p>
-                    </div>
-                    <span class="text-xs font-bold text-teal-600 mt-4">Fuente: CDC</span>
-                </div>
-                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-shield-virus"></i></div>
-                        <h3 class="font-bold text-lg text-blue-950 mb-2">Hábitos saludables</h3>
-                        <p class="text-slate-600 text-sm">Mantén una hidratación adecuada, duerme lo suficiente, realiza actividad física constante y evita la automedicación en casa.</p>
-                    </div>
-                    <span class="text-xs font-bold text-teal-600 mt-4">Droguería Fénix S.M.</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= CONTACTO ================= -->
-    <section id="contacto" class="py-16 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <h2 class="text-3xl font-black">Estamos aquí para atenderte</h2>
-                    <p class="text-slate-400">Comunícate con nosotros de forma directa por WhatsApp o visítanos.</p>
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-phone text-teal-400 text-lg"></i><span>+57 301 378 5056</span></div>
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-teal-400 text-lg"></i><span>Atención farmacéutica local y domiciliaria</span></div>
-                        <div class="flex items-center gap-3"><i class="fa-solid fa-clock text-teal-400 text-lg"></i><span>Lunes a Sábado: 8:00 a.m. - 9:00 p.m.</span></div>
-                    </div>
-                    <a href="https://wa.me/573013785056" target="_blank" class="inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg transition-all">
-                        <i class="fa-brands fa-whatsapp text-xl"></i> Escríbenos al WhatsApp
-                    </a>
-                </div>
-                <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 space-y-4">
-                    <h3 class="text-xl font-bold">Envíanos un mensaje rápido</h3>
-                    <input type="text" placeholder="Tu Nombre" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 text-white">
-                    <input type="text" placeholder="Tu Teléfono / WhatsApp" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 text-white">
-                    <textarea rows="3" placeholder="¿Qué producto o consulta tienes?" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500 text-white"></textarea>
-                    <button onclick="alert('Consulta enviada con éxito. Nos comunicaremos pronto.')" class="w-full bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 rounded-xl transition-all">Enviar Consulta</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= PIE DE PÁGINA ================= -->
-    <footer class="bg-blue-950 text-slate-400 py-12 border-t border-blue-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-            <span class="text-2xl font-black text-white tracking-tighter">DROGUERÍA FÉNIX S.M.</span>
-            <p class="text-sm max-w-md mx-auto">Bienestar y confianza para ti y tu familia.</p>
-            <p class="text-xs text-slate-500 pt-6">© 2026 Droguería Fénix S.M. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <!-- MODAL CARRITO -->
-    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex justify-end">
-        <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between p-6">
-            <div>
-                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                    <h3 class="font-bold text-lg text-blue-950 flex items-center gap-2">
-                        <i class="fa-solid fa-cart-shopping text-teal-500"></i> Tu Carrito de Compras
-                    </h3>
-                    <button onclick="toggleCart()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-                </div>
-                <div id="cart-items-container" class="py-4 space-y-4 max-h-[60vh] overflow-y-auto">
-                    <p class="text-slate-500 text-sm text-center py-8">Tu carrito está vacío.</p>
-                </div>
-            </div>
-            <div class="border-t border-slate-100 pt-4 space-y-4">
-                <div class="flex justify-between font-bold text-blue-950 text-lg">
-                    <span>Total:</span>
-                    <span id="cart-total">$0 COP</span>
-                </div>
-                <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-3 transition-all">
-                    <i class="fa-brands fa-whatsapp text-xl"></i> ENVIAR PEDIDO POR WHATSAPP
-                </button>
-            </div>
-        </div>
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('loginModal')">×</button>
+    <h2 id="authTitle">Acceso de administradora</h2>
+    <p id="authIntro">Inicia sesión o regístrate para acceder al panel de administración.</p>
+    
+    <!-- Pestañas de opción de acceso -->
+    <div style="display: flex; gap: 8px; margin: 15px 0;" id="authTabs">
+      <button class="btn btn-primary" id="tabEmailBtn" onclick="switchAuthMode('email')" style="flex:1; padding: 8px;">Correo / Teléfono</button>
+      <button class="btn btn-light" id="tabPhoneBtn" onclick="switchAuthMode('phone')" style="flex:1; padding: 8px;">Código SMS</button>
     </div>
 
-    <!-- MODAL LOGIN -->
-    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 relative">
-            <button onclick="openAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
-            <div class="text-center mb-6">
-                <h3 class="font-black text-2xl text-blue-950">Acceso a Fénix S.M.</h3>
-                <p class="text-slate-500 text-sm">Inicia sesión como cliente o administrador</p>
-            </div>
-            <div class="space-y-4">
-                <button onclick="alert('Autenticación con Google simulada exitosamente.')" class="w-full flex items-center justify-center gap-3 py-3 border border-slate-200 rounded-2xl font-semibold text-slate-700 hover:bg-slate-50 transition-all">
-                    <i class="fa-brands fa-google text-red-500"></i> Continuar con Google
-                </button>
-                <div class="relative flex py-2 items-center">
-                    <div class="flex-grow border-t border-slate-200"></div>
-                    <span class="flex-shrink mx-4 text-xs text-slate-400 uppercase">o con correo</span>
-                    <div class="flex-grow border-t border-slate-200"></div>
-                </div>
-                <input type="email" id="login-email" placeholder="Correo electrónico" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500">
-                <input type="password" id="login-password" placeholder="Contraseña" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-teal-500">
-                <button onclick="handleLogin()" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-3.5 rounded-2xl transition-all">Iniciar Sesión</button>
-            </div>
-        </div>
+    <!-- Contenedor Correo / Contraseña / Registro -->
+    <div class="form-stack" id="emailAuthForm">
+      <input id="authNameInput" type="text" placeholder="Tu nombre (solo para registro)" autocomplete="name" style="display:none;">
+      <input id="adminEmail" type="email" placeholder="Correo electrónico" autocomplete="username">
+      <input id="adminPassword" type="password" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="current-password">
+      
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-primary" onclick="handleEmailAuth()" id="emailAuthBtn" style="flex:2;">Ingresar</button>
+        <button class="btn btn-light" onclick="toggleRegisterMode()" id="switchModeBtn" style="flex:1; font-size: 11px;">¿Crear cuenta?</button>
+      </div>
+      
+      <div style="text-align: right; margin-top: -5px;">
+        <a href="#" onclick="forgotPassword(); return false;" style="font-size: 12px; color: var(--blue);">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--line); margin: 5px 0;">
+      
+      <button class="btn btn-light" onclick="googleLogin()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.18v3.15C3.15 21.32 7.22 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.6H1.18C.43 8.13 0 9.87 0 12s.43 3.87 1.18 5.4l4.09-3.16z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.22 0 3.15 2.68 1.18 6.6l4.09 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+        Continuar con Google
+      </button>
     </div>
 
-    <!-- SCRIPT GENERAL -->
-    <script>
-        let products = [
-            { id: 1, name: "Acetaminofén 500mg", brand: "Genfar", category: "medicamentos", price: 6500, status: "DISPONIBLE", stock: 15, desc: "Analgésico y antipirético de uso común.", img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300" },
-            { id: 2, name: "Ibuprofeno 400mg", brand: "Dolex", category: "medicamentos", price: 12000, status: "DISPONIBLE", stock: 8, desc: "Alivio temporal de dolores e inflamación.", img: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=300" },
-            { id: 3, name: "Vitamina C 1000mg Efervescente", brand: "Redoxon", category: "vitaminas", price: 28000, status: "NUEVO", stock: 12, desc: "Refuerza el sistema inmunológico.", img: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=300" },
-            { id: 4, name: "Multivitamínico Complejo B", brand: "Centrum", category: "vitaminas", price: 45000, status: "DISPONIBLE", stock: 3, desc: "Suplemento nutricional completo.", img: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=300" },
-            { id: 5, name: "Shampoo Anticaspa Control", brand: "Head & Shoulders", category: "capilar", price: 22000, status: "DISPONIBLE", stock: 10, desc: "Cuidado capilar avanzado para el cuero cabelludo.", img: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=300" },
-            { id: 6, name: "Pañales Etapa 3 Paquete x 40", brand: "Huggies", category: "bebes", price: 38000, status: "DISPONIBLE", stock: 6, desc: "Máxima absorción y suavidad para tu bebé.", img: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300" },
-            { id: 7, name: "Bloqueador Solar SPF 50+", brand: "Isdin", category: "cuidado", price: 79000, status: "PROMOCIÓN", stock: 4, desc: "Protección dermatológica avanzada.", img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=300" },
-            { id: 8, name: "Jarabe para la Tos Infantil", brand: "Natusor", category: "medicamentos", price: 18500, status: "AGOTADO", stock: 0, desc: "Alivio natural de la tos.", img: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=300" }
-        ];
+    <!-- Contenedor Teléfono / SMS -->
+    <div class="form-stack" id="phoneAuthForm" style="display:none;">
+      <p style="font-size: 12px; color: var(--muted); margin: 0;">Ingresa tu número celular con código de país (Ej: +573001234567)</p>
+      <input id="phoneNumberInput" type="tel" placeholder="+57 300 000 0000">
+      <div id="recaptcha-container"></div>
+      <button class="btn btn-primary" onclick="sendPhoneCode()" id="sendSmsBtn">Enviar código SMS</button>
+      
+      <div id="smsVerificationGroup" style="display:none; margin-top: 10px; display:grid; gap:8px;">
+        <input id="smsCodeInput" type="text" placeholder="Código de 6 dígitos recibido">
+        <button class="btn btn-cyan" onclick="verifyPhoneCode()">Verificar y entrar</button>
+      </div>
+    </div>
 
-        let cart = [];
+    <p class="hint" style="margin-top: 15px;">Acceso protegido con Firebase Authentication. Asegúrate de que el correo o teléfono esté autorizado en el panel de control.</p>
+    <p id="authMessage"></p>
+  </div>
+</div>
 
-        function renderProducts(items) {
-            const grid = document.getElementById('product-grid');
-            grid.innerHTML = '';
+<div class="modal admin-modal" id="adminModal"><div class="modal-box"><div class="admin-top"><div><h2>Panel de administración</h2><p id="adminWelcome">Inventario y publicaciones de Droguería Fénix S.M.</p></div><button class="btn btn-light" onclick="adminLogout()">Cerrar sesión</button></div>
+ <div class="admin-stats"><div class="stat"><b id="statProducts">0</b><span>Productos registrados</span></div><div class="stat"><b id="statStock">0</b><span>Unidades en inventario</span></div><div class="stat"><b id="statLow">0</b><span>Agotados o por agotarse</span></div></div>
+ <div class="admin-tabs"><button class="active" onclick="adminTab('inventory',this)">Inventario</button><button onclick="adminTab('promos',this)">Promociones</button><button onclick="adminTab('add',this)">Agregar producto</button></div>
+ <div id="adminInventory"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
+ <div id="adminPromos" hidden><h3>Administrar promociones</h3><div class="form-stack"><input id="promoTitle" placeholder="Nombre de la promoción"><textarea id="promoDesc" rows="2" placeholder="Descripción y condiciones"></textarea><button class="btn btn-primary" onclick="addPromo()">Publicar promoción</button></div><div id="adminPromoRows"></div></div>
+ <div id="adminAdd" hidden><h3 id="productFormTitle">Registrar producto</h3><div class="form-stack"><input id="editId" type="hidden"><div class="form-row"><input id="pName" placeholder="Nombre del producto" required><input id="pBrand" placeholder="Marca"></div><div class="form-row"><select id="pCategory"><option value="medicamentos">Medicamentos</option><option value="vitaminas">Vitaminas</option><option value="capilar">Cuidado capilar</option><option value="cuidado">Cuidado personal</option></select><input id="pPrice" type="number" min="0" placeholder="Precio en COP"></div><div class="form-row"><input id="pStock" type="number" min="0" placeholder="Unidades disponibles"><input id="pImage" type="url" placeholder="URL de fotografía (opcional)"></div><div class="upload-area"><div class="image-preview" id="imagePreview">Vista previa del producto</div><div><label for="pImageFile"><b>Subir fotografía del producto</b></label><input id="pImageFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewProductImage(event)" style="display:block;width:100%;margin:9px 0"><div class="upload-help">Puedes elegir una foto JPG, PNG o WEBP desde tu computador. Se ajustará automáticamente para el catálogo. También puedes pegar una URL en el campo anterior.</div><button type="button" class="btn btn-light small-btn" onclick="clearProductImage()">Quitar fotografía</button></div></div><textarea id="pDesc" rows="2" placeholder="Descripción breve"></textarea><button class="btn btn-primary" onclick="saveProduct()">Guardar producto</button><button class="btn btn-light" onclick="clearProductForm()">Limpiar formulario</button></div></div>
+ <p class="hint">Nota: esta versión guarda los cambios en el almacenamiento local del navegador. Exporta o respalda los datos antes de borrar los datos del navegador. Para inventario multiusuario y sincronización en línea se requiere una base de datos y autenticación.</p>
+</div></div>
+<div id="toast" class="toast"></div>
 
-            if(items.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">No se encontraron productos disponibles en esta categoría.</div>`;
-                return;
-            }
+<!-- Firebase SDKs (Compatibles con la lógica actual) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-            items.forEach(p => {
-                let isAgotado = p.stock === 0 || p.status === 'AGOTADO';
-                let badgeColor = 'bg-teal-500';
-                if(p.status === 'NUEVO') badgeColor = 'bg-blue-600';
-                if(p.status === 'PROMOCIÓN') badgeColor = 'bg-emerald-600';
-                if(isAgotado) badgeColor = 'bg-rose-500';
-                let displayStatus = isAgotado ? 'AGOTADO' : p.status;
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
-                grid.innerHTML += `
-                    <div class="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between group hover:shadow-md transition-all">
-                        <div>
-                            <div class="relative h-48 bg-slate-100 overflow-hidden">
-                                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                <span class="absolute top-3 left-3 ${badgeColor} text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">${displayStatus}</span>
-                            </div>
-                            <div class="p-5 space-y-2">
-                                <span class="text-xs font-bold text-teal-600 uppercase tracking-wide">${p.brand}</span>
-                                <h3 class="font-bold text-blue-950 text-base leading-snug">${p.name}</h3>
-                                <p class="text-slate-500 text-xs line-clamp-2">${p.desc}</p>
-                            </div>
-                        </div>
-                        <div class="p-5 pt-0 flex items-center justify-between mt-4">
-                            <div>
-                                <span class="text-xs text-slate-400 block">Precio</span>
-                                <span class="font-black text-blue-950 text-lg">$${Number(p.price).toLocaleString()} <span class="text-xs font-normal">COP</span></span>
-                            </div>
-                            <button onclick="addToCart(${p.id})" ${isAgotado ? 'disabled class="bg-slate-200 text-slate-400 cursor-not-allowed px-4 py-2.5 rounded-xl text-xs font-bold"' : 'class="bg-blue-950 hover:bg-teal-600 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-sm"'}>
-                                ${isAgotado ? 'Agotado' : 'Agregar'}
-                            </button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAuZofqlUk21l26i8NhFb07jwpq--_EsXQ",
+    authDomain: "drogeuria-fenix-sm.firebaseapp.com",
+    projectId: "drogeuria-fenix-sm",
+    storageBucket: "drogeuria-fenix-sm.firebasestorage.app",
+    messagingSenderId: "964240079651",
+    appId: "1:964240079651:web:54ac8eff9b2c20fd1aaa96",
+    measurementId: "G-1PR0BEKLT0"
+  };
 
-        function filterByCategory(cat) {
-            renderProducts(products.filter(p => p.category === cat));
-        }
+  // Initialize Firebase (Módulo)
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 
-        function scrollToCatalog() {
-            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
-        }
+<script>
+// Configuración y Puente de compatibilidad con Firebase Auth Compat
+const firebaseConfigCompat = {
+  apiKey: "AIzaSyAuZofqlUk21l26i8NhFb07jwpq--_EsXQ",
+  authDomain: "drogeuria-fenix-sm.firebaseapp.com",
+  projectId: "drogeuria-fenix-sm",
+  storageBucket: "drogeuria-fenix-sm.firebasestorage.app",
+  messagingSenderId: "964240079651",
+  appId: "1:964240079651:web:54ac8eff9b2c20fd1aaa96",
+  measurementId: "G-1PR0BEKLT0"
+};
 
-        function searchProducts() {
-            const query = document.getElementById('search-input').value.toLowerCase();
-            renderProducts(products.filter(p => p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query)));
-        }
+try {
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfigCompat);
+    firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  }
+} catch (e) { console.error("Error al inicializar Firebase Compat:", e); }
 
-        function toggleCart() { document.getElementById('cart-modal').classList.toggle('hidden'); }
-        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
-        function openAuthModal() { document.getElementById('auth-modal').classList.toggle('hidden'); }
+const WA='573013785056';
+const starterProducts=[
+{id:1,name:'Acetaminofén 500 mg',brand:'Genfar',category:'medicamentos',price:6500,stock:15,desc:'Consulta disponibilidad y presentation.',img:'',status:'Disponible'},
+{id:2,name:'Ibuprofeno 400 mg',brand:'Dolex',category:'medicamentos',price:12000,stock:8,desc:'Consulta disponibilidad y presentación.',img:'',status:'Disponible'},
+{id:3,name:'Vitamina C 1000 mg',brand:'Redoxon',category:'vitaminas',price:28000,stock:12,desc:'Suplemento. Consulta sus indicaciones.',img:'',status:'Disponible'},
+{id:4,name:'Complejo B',brand:'Centrum',category:'vitaminas',price:45000,stock:3,desc:'Consulta disponibilidad y presentación.',img:'',status:'Disponible'},
+{id:5,name:'Shampoo anticaspa',brand:'Head & Shoulders',category:'capilar',price:22000,stock:10,desc:'Cuidado capilar.',img:'',status:'Disponible'},
+{id:6,name:'Bloqueador solar SPF 50+',brand:'Isdin',category:'cuidado',price:79000,stock:4,desc:'Protección solar. Consulta la presentación.',img:'',status:'Disponible'}
+];
+let products=load('fenix_products',starterProducts), promos=load('fenix_promos',[
+{title:'Productos por encargo',desc:'¿Buscas una referencia que no encuentras? Escríbenos y consulta si podemos conseguirla.'},
+{title:'Novedades capilares',desc:'Pregunta por champús, tratamientos, ampollas, termoprotectores y más productos para el cuidado del cabello.'},
+{title:'Atención cercana',desc:'Comunícate con Droguería Fénix S.M. para conocer disponibilidad y precios actualizados.'}
+]);
+let category='todos';
+let pendingProductImage='';
+let isRegisterMode = false;
+let windowRecaptchaVerifier = null;
+let confirmationResultGlobal = null;
 
-        function addToCart(id) {
-            const product = products.find(p => p.id === id);
-            if(product.stock <= 0) return alert('Producto agotado.');
-            const existing = cart.find(item => item.id === id);
-            if(existing) {
-                if(existing.qty < product.stock) existing.qty++;
-                else alert('Has alcanzado el límite de stock disponible.');
-            } else {
-                cart.push({ ...product, qty: 1 });
-            }
-            updateCartUI();
-            toggleCart();
-        }
+function load(k,fallback){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function money(n){return '$'+Number(n||0).toLocaleString('es-CO')+' COP'}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function toggleMenu(){document.getElementById('mobileNav').classList.toggle('show')}
+function setCategory(c){category=c;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});renderProducts()}
+function renderProducts(){const q=(document.getElementById('search')?.value||'').toLowerCase();const list=products.filter(p=>(category==='todos'||p.category===category)&&(`${p.name} ${p.brand} ${p.desc}`).toLowerCase().includes(q));const grid=document.getElementById('productGrid');grid.innerHTML='';if(!list.length){grid.innerHTML='<div class="empty">No encontramos productos con esa búsqueda.</div>';return}list.forEach(p=>{const el=document.createElement('article');el.className='product';const img=p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.parentElement.innerHTML='✚'">`:'✚';el.innerHTML=`<div class="product-img">${img}</div><div class="product-body"><span class="tag">${esc(p.brand||'Droguería Fénix')}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc||'Consulta disponibilidad.')}</p><div class="price-row"><div><div class="price">${money(p.price)}</div><div class="stock ${p.stock<=0?'out':''}">${p.stock>0?'Disponible':'Consultar disponibilidad'}</div></div><button class="btn btn-primary small-btn" ${p.stock<=0?'disabled':''} onclick="orderProduct(${p.id})">Consultar</button></div></div>`;grid.appendChild(el)})}
+function renderPromos(){const g=document.getElementById('promoGrid');g.innerHTML='';promos.forEach(p=>{const el=document.createElement('article');el.className='promo';el.innerHTML=`<span class="promo-label">DESTACADO FÉNIX</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><a class="btn btn-light small-btn" href="https://wa.me/${WA}" target="_blank">Consultar por WhatsApp</a>`;g.appendChild(el)})}
+function orderProduct(id){const p=products.find(x=>x.id===id);if(!p)return;const msg=`Hola, Droguería Fénix S.M. Quisiera consultar por: ${p.name} (${p.brand}). ¿Me confirman disponibilidad y precio?`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')}
+function sendContact(e){e.preventDefault();const msg=`Hola, soy ${document.getElementById('contactName').value}. ${document.getElementById('contactMessage').value} ${document.getElementById('contactPhone').value?'Mi teléfono: '+document.getElementById('contactPhone').value:''}`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;y'}[c]))}
+function openLogin(){document.getElementById('loginModal').classList.add('open');document.getElementById('authMessage').textContent=''}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
 
-        function updateCartUI() {
-            const container = document.getElementById('cart-items-container');
-            const counter = document.getElementById('cart-counter');
-            const totalEl = document.getElementById('cart-total');
-            counter.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+// Control de pestañas de Autenticación
+function switchAuthMode(mode){
+  const emailForm = document.getElementById('emailAuthForm');
+  const phoneForm = document.getElementById('phoneAuthForm');
+  const btnEmail = document.getElementById('tabEmailBtn');
+  const btnPhone = document.getElementById('tabPhoneBtn');
+  const m = document.getElementById('authMessage');
+  m.textContent = '';
 
-            if(cart.length === 0) {
-                container.innerHTML = `<p class="text-slate-500 text-sm text-center py-8">Tu carrito está vacío.</p>`;
-                totalEl.innerText = '$0 COP';
-                return;
-            }
+  if(mode === 'email'){
+    emailForm.style.display = 'grid';
+    phoneForm.style.display = 'none';
+    btnEmail.className = 'btn btn-primary';
+    btnPhone.className = 'btn btn-light';
+  } else {
+    emailForm.style.display = 'none';
+    phoneForm.style.display = 'grid';
+    btnEmail.className = 'btn btn-light';
+    btnPhone.className = 'btn btn-primary';
+    initRecaptcha();
+  }
+}
 
-            container.innerHTML = '';
-            let total = 0;
-            cart.forEach(item => {
-                let sub = item.price * item.qty;
-                total += sub;
-                container.innerHTML += `
-                    <div class="flex items-center justify-between bg-slate-50 p-3 rounded-2xl">
-                        <div>
-                            <h4 class="font-bold text-xs text-blue-950">${item.name}</h4>
-                            <span class="text-xs text-slate-500">$${item.price.toLocaleString()} x ${item.qty}</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-sm text-blue-950">$${sub.toLocaleString()}</span>
-                            <button onclick="removeFromCart(${item.id})" class="text-rose-500 text-xs px-2"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                `;
-            });
-            totalEl.innerText = `$${total.toLocaleString()} COP`;
-        }
+function toggleRegisterMode(){
+  isRegisterMode = !isRegisterMode;
+  const nameInput = document.getElementById('authNameInput');
+  const authTitle = document.getElementById('authTitle');
+  const authIntro = document.getElementById('authIntro');
+  const emailBtn = document.getElementById('emailAuthBtn');
+  const switchBtn = document.getElementById('switchModeBtn');
+  const m = document.getElementById('authMessage');
+  m.textContent = '';
 
-        function removeFromCart(id) {
-            cart = cart.filter(item => item.id !== id);
-            updateCartUI();
-        }
+  if(isRegisterMode){
+    nameInput.style.display = 'block';
+    authTitle.textContent = 'Crear cuenta nueva';
+    authIntro.textContent = 'Regístrate con tu correo y contraseña.';
+    emailBtn.textContent = 'Registrarse';
+    switchBtn.textContent = '¿Ya tienes cuenta?';
+  } else {
+    nameInput.style.display = 'none';
+    authTitle.textContent = 'Acceso de administradora';
+    authIntro.textContent = 'Inicia sesión o regístrate para acceder al panel de administración.';
+    emailBtn.textContent = 'Ingresar';
+    switchBtn.textContent = '¿Crear cuenta?';
+  }
+}
 
-        function checkoutWhatsApp() {
-            if(cart.length === 0) return alert('Agrega productos antes de enviar el pedido.');
-            let msg = "Hola, *Droguería Fénix S.M.* 👋%0AQuiero realizar el siguiente pedido:%0A%0A";
-            let total = 0;
-            cart.forEach(item => {
-                let sub = item.price * item.qty;
-                total += sub;
-                msg += `- ${item.name} (${item.brand}) x ${item.qty} = $${sub.toLocaleString()} COP%0A`;
-            });
-            msg += `%0A*Total a pagar: $${total.toLocaleString()} COP*%0AQuedo atento a la confirmación. ¡Gracias!`;
-            window.open(`https://wa.me/573013785056?text=${msg}`, '_blank');
-        }
+function firebaseReady(){
+  if(!window.firebase || !window.firebase.apps || !window.firebase.apps.length){
+    const m=document.getElementById('authMessage'); if(m){m.textContent='Firebase no está inicializado correctamente.';m.className='error';}
+    return false;
+  }
+  return true;
+}
 
-        function handleLogin() {
-            const email = document.getElementById('login-email').value;
-            if(email === 'admin@fenix.com') {
-                alert('Modo Administrador simulado.');
-            } else {
-                alert('Sesión iniciada correctamente.');
-            }
-            openAuthModal();
-        }
+function authErrorMessage(error){
+  const codes={
+    'auth/invalid-email':'El correo electrónico no es válido.',
+    'auth/user-not-found':'No existe una cuenta con ese correo.',
+    'auth/wrong-password':'La contraseña es incorrecta.',
+    'auth/invalid-credential':'Correo o contraseña incorrectos.',
+    'auth/email-already-in-use':'Ese correo ya tiene una cuenta registrada.',
+    'auth/weak-password':'La contraseña debe tener al menos 6 caracteres.',
+    'auth/network-request-failed':'Error de red. Revisa tu conexión a internet.',
+    'auth/popup-closed-by-user':'Ventana emergente cerrada antes de finalizar.',
+    'auth/invalid-phone-number':'Número de teléfono inválido.',
+    'auth/code-expired':'El código SMS ha expirado. Solicita uno nuevo.'
+  };
+  return codes[error.code] || ('Error: '+(error.message||error.code||'desconocido'));
+}
 
-        renderProducts(products);
-    </script>
+// Autenticación por Correo y Contraseña / Registro
+async function handleEmailAuth(){
+  const email = (document.getElementById('adminEmail')?.value||'').trim();
+  const pw = document.getElementById('adminPassword')?.value||'';
+  const name = (document.getElementById('authNameInput')?.value||'').trim();
+  const m = document.getElementById('authMessage');
+
+  if(!email || !pw){
+    m.textContent = 'Completa el correo y la contraseña.';
+    m.className = 'error';
+    return;
+  }
+  if(!firebaseReady()) return;
+
+  try {
+    if(isRegisterMode){
+      if(pw.length < 6){
+        m.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        m.className = 'error';
+        return;
+      }
+      const cred = await firebase.auth().createUserWithEmailAndPassword(email, pw);
+      if(name && cred.user){
+        await cred.user.updateProfile({displayName: name});
+      }
+      closeModal('loginModal');
+      openAdmin({name: name || cred.user.displayName || 'Administradora', email: cred.user.email, uid: cred.user.uid});
+      toast('Cuenta creada con éxito');
+    } else {
+      const cred = await firebase.auth().signInWithEmailAndPassword(email, pw);
+      closeModal('loginModal');
+      openAdmin({name: cred.user.displayName || 'Administradora', email: cred.user.email, uid: cred.user.uid});
+      toast('Sesión iniciada correctamente');
+    }
+  } catch(error){
+    m.textContent = authErrorMessage(error);
+    m.className = 'error';
+  }
+}
+
+// Recuperar contraseña
+async function forgotPassword(){
+  const email = (document.getElementById('adminEmail')?.value||'').trim();
+  const m = document.getElementById('authMessage');
+  if(!email){
+    m.textContent = 'Escribe tu correo arriba para recuperar la contraseña.';
+    m.className = 'error';
+    return;
+  }
+  if(!firebaseReady()) return;
+  try {
+    await firebase.auth().sendPasswordResetEmail(email);
+    m.textContent = 'Correo de recuperación enviado. Revisa tu bandeja de entrada.';
+    m.className = 'success';
+  } catch(error){
+    m.textContent = authErrorMessage(error);
+    m.className = 'error';
+  }
+}
+
+// Google Login
+async function googleLogin(){
+  if(!firebaseReady()) return;
+  const m = document.getElementById('authMessage');
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const cred = await firebase.auth().signInWithPopup(provider);
+    closeModal('loginModal');
+    openAdmin({name: cred.user.displayName || 'Administradora', email: cred.user.email, uid: cred.user.uid});
+    toast('Acceso con Google exitoso');
+  } catch(error){
+    m.textContent = authErrorMessage(error);
+    m.className = 'error';
+  }
+}
+
+// Teléfono / SMS Login Setup
+function initRecaptcha(){
+  if(windowRecaptchaVerifier) return;
+  try {
+    windowRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+      'size': 'normal',
+      'callback': (response) => {}
+    });
+    windowRecaptchaVerifier.render();
+  } catch(e){
+    console.error("Error inicializando reCAPTCHA:", e);
+  }
+}
+
+async function sendPhoneCode(){
+  const phoneNumber = document.getElementById('phoneNumberInput').value.trim();
+  const m = document.getElementById('authMessage');
+  if(!phoneNumber){
+    m.textContent = 'Ingresa un número de teléfono válido.';
+    m.className = 'error';
+    return;
+  }
+  if(!firebaseReady()) return;
+  try {
+    m.textContent = 'Enviando código SMS...';
+    m.className = '';
+    const appVerifier = windowRecaptchaVerifier;
+    const confirmationResult = await firebase.auth().signInWithPhoneNumber(phoneNumber, appVerifier);
+    confirmationResultGlobal = confirmationResult;
+    document.getElementById('smsVerificationGroup').style.display = 'grid';
+    m.textContent = 'Código enviado. Revisa tu teléfono e ingrésalo abajo.';
+    m.className = 'success';
+  } catch(error){
+    m.textContent = authErrorMessage(error);
+    m.className = 'error';
+  }
+}
+
+async function verifyPhoneCode(){
+  const code = document.getElementById('smsCodeInput').value.trim();
+  const m = document.getElementById('authMessage');
+  if(!code || !confirmationResultGlobal){
+    m.textContent = 'Ingresa el código recibido por SMS.';
+    m.className = 'error';
+    return;
+  }
+  try {
+    const result = await confirmationResultGlobal.confirm(code);
+    closeModal('loginModal');
+    openAdmin({name: 'Usuario Telefónico', email: result.user.phoneNumber, uid: result.user.uid});
+    toast('Teléfono verificado con éxito');
+  } catch(error){
+    m.textContent = 'Código incorrecto o expirado.';
+    m.className = 'error';
+  }
+}
+
+function openAdmin(a){document.getElementById('adminWelcome').textContent=`Bienvenida, ${a.name}. Administra el inventario y las promociones.`;document.getElementById('adminModal').classList.add('open');refreshAdmin()}
+async function adminLogout(){try{if(window.firebase?.auth)await firebase.auth().signOut();}finally{closeModal('adminModal');toast('Sesión cerrada correctamente')}}
+function adminTab(tab,btn){['inventory','promos','add'].forEach(x=>document.getElementById('admin'+x[0].toUpperCase()+x.slice(1)).hidden=x!==tab);document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function refreshAdmin(){document.getElementById('statProducts').textContent=products.length;document.getElementById('statStock').textContent=products.reduce((s,p)=>s+Number(p.stock||0),0);document.getElementById('statLow').textContent=products.filter(p=>Number(p.stock)<=3).length;const rows=document.getElementById('adminRows');rows.innerHTML='';products.forEach(p=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${esc(p.name)}<br><small>${esc(p.brand)}</small></td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><div class="admin-actions"><button class="edit-btn" onclick="editProduct(${p.id})">Editar</button><button class="delete-btn" onclick="deleteProduct(${p.id})">Eliminar</button></div></td>`;rows.appendChild(tr)});renderAdminPromos()}
+function clearProductForm(){['editId','pName','pBrand','pPrice','pStock','pImage','pDesc','pImageFile'].forEach(id=>document.getElementById(id).value='');pendingProductImage='';document.getElementById('imagePreview').innerHTML='Vista previa del producto';document.getElementById('productFormTitle').textContent='Registrar producto'}
+function previewProductImage(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(!/^image\/(jpeg|png|webp)$/.test(file.type)){alert('Selecciona una imagen JPG, PNG o WEBP.');event.target.value='';return}if(file.size>8*1024*1024){alert('La imagen debe pesar menos de 8 MB.');event.target.value='';return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');const max=720;const scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);pendingProductImage=canvas.toDataURL('image/jpeg',.78);document.getElementById('imagePreview').innerHTML=`<img src="${pendingProductImage}" alt="Vista previa del producto">`};img.src=reader.result};reader.readAsDataURL(file)}
+function clearProductImage(){pendingProductImage='';document.getElementById('pImageFile').value='';document.getElementById('pImage').value='';document.getElementById('imagePreview').innerHTML='Vista previa del producto'}
+function saveProduct(){const id=Number(document.getElementById('editId').value),name=document.getElementById('pName').value.trim(),price=Number(document.getElementById('pPrice').value),stock=Number(document.getElementById('pStock').value);if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(stock)||stock<0){alert('Ingresa nombre, precio y existencias válidas.');return}const previous=products.find(p=>p.id===id);const image=pendingProductImage||document.getElementById('pImage').value.trim()||(previous?previous.img:'');const item={id:id||Date.now(),name,brand:document.getElementById('pBrand').value.trim(),category:document.getElementById('pCategory').value,price,stock,img:image,desc:document.getElementById('pDesc').value.trim(),status:stock>0?'Disponible':'Agotado'};if(id)products=products.map(p=>p.id===id?item:p);else products.push(item);try{save('fenix_products',products)}catch(e){alert('No se pudo guardar: el almacenamiento del navegador está lleno. Prueba con una imagen más pequeña.');return}clearProductForm();renderProducts();refreshAdmin();toast('Producto guardado correctamente');adminTab('inventory',document.querySelector('.admin-tabs button'))}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('editId').value=p.id;document.getElementById('pName').value=p.name;document.getElementById('pBrand').value=p.brand||'';document.getElementById('pCategory').value=p.category;document.getElementById('pPrice').value=p.price;document.getElementById('pStock').value=p.stock;document.getElementById('pImage').value=p.img||'';pendingProductImage='';document.getElementById('imagePreview').innerHTML=p.img?`<img src="${esc(p.img)}" alt="Vista previa">`:'Vista previa del producto';document.getElementById('pImageFile').value='';document.getElementById('pDesc').value=p.desc||'';document.getElementById('productFormTitle').textContent='Editar producto';const btn=document.querySelectorAll('.admin-tabs button')[2];adminTab('add',btn)}
+function deleteProduct(id){if(!confirm('¿Seguro que deseas eliminar este producto?'))return;products=products.filter(p=>p.id!==id);save('fenix_products',products);renderProducts();refreshAdmin();toast('Producto eliminado')}
+function addPromo(){const title=document.getElementById('promoTitle').value.trim(),desc=document.getElementById('promoDesc').value.trim();if(!title||!desc){alert('Escribe el nombre y la descripción de la promoción.');return}promos.unshift({title,desc});save('fenix_promos',promos);document.getElementById('promoTitle').value='';document.getElementById('promoDesc').value='';renderPromos();renderAdminPromos();toast('Promoción publicada')}
+function renderAdminPromos(){const box=document.getElementById('adminPromoRows');if(!box)return;box.innerHTML=promos.map((p,i)=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span><b>${esc(p.title)}</b><br><small>${esc(p.desc)}</small></span><button class="delete-btn" onclick="deletePromo(${i})">Eliminar</button></div>`).join('')}
+function deletePromo(i){promos.splice(i,1);save('fenix_promos',promos);renderPromos();renderAdminPromos()}
+document.getElementById('year').textContent=new Date().getFullYear();renderProducts();renderPromos();
+</script>
 </body>
 </html>
